@@ -1,66 +1,9 @@
-## Foundry
+# YOLOTransfer
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Force-send ETH to any contract without triggering `receive()` or `fallback()` functions using `selfdestruct`.
 
-Foundry consists of:
+## How It Works
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+The [`TransferProxy`](src/TransferProxy.sol) contract uses `selfdestruct` to force ETH into a target address, bypassing normal transfer mechanisms. This works even if the target contract would normally reject transfers or consume excessive gas in its fallback function.
 
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
-```
-
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+See [`YOLOTransferLib.yeet()`](src/YOLOTransferLib.sol#L6) for the library interface and [`TestSend.s.sol`](script/TestSend.s.sol) for usage examples.

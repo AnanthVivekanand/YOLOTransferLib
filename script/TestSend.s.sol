@@ -34,7 +34,8 @@ contract TestSend is Script {
         // payable(address(br)).call{value: 1 ether}("");
 
         /// @dev Option 4: use YOLOTransferLib.yeet
-        // YOLOTransferLib.yeet(address(br), 1 ether);
+        // Doesn't call receive() or fallback() ✅
+        YOLOTransferLib.yeet(address(br), 1 ether);
 
         console.log("br balance after", address(br).balance);
 
